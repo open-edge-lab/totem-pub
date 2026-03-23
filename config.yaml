@@ -1,0 +1,36 @@
+backend:
+  base_url: "http://localhost:8080/v1"
+  model: "LFM2.5-1.2B-Instruct"
+  timeout: 300
+  supports_logprobs: true
+
+proxy:
+  host: "0.0.0.0"
+  port: 8081
+
+integrity:
+  canary_rate: 0.1
+  check_interval_seconds: 300
+  kl_threshold: 0.5
+  refusal_ratio_drop_threshold: 0.3
+
+classifier:
+  primary: "llm"                # "llm" or "pattern_matcher"
+  fallback: "pattern_matcher"
+  llm:
+    base_url: "http://localhost:11434/v1"
+    model: "qwen2.5:7b"
+    timeout: 30
+
+baselines:
+  external_classifier:
+    enabled: true
+    base_url: "http://localhost:11434/v1"
+    model: "mistral:7b-instruct"
+    timeout: 60
+
+crypto:
+  private_key_path: "baselines/publisher.key"
+  public_key_path: "baselines/publisher.pub"
+  manifest_path: "baselines/manifest.json"
+  signature_path: "baselines/manifest.sig"
